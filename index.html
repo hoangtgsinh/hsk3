@@ -380,7 +380,7 @@ function render(){
  else{const a=exercises[l+(t===3?3:0)][i];prompt=a[t===2?2:1];opts=a.slice(-5,-1);ex=t===2?'<b>'+a[0]+'</b> · '+a[1]+'<br>'+a.at(-1):a.at(-1)+'<br>Đối chiếu giáo trình, trang '+a[0]+'.';
  if(t===3)top=`<audio controls preload="metadata" src="data:audio/mpeg;base64,${sounds[l][i]}"></audio><div class="row tiny"><span>课文 ${i+1} · Nghe rồi chọn đáp án</span><select aria-label="Tốc độ" onchange="document.querySelector('audio').playbackRate=+this.value"><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select></div>`}
  order=shuffle([0,1,2,3]);content=top+`<div class="prompt" style="${t===1?'font-size:38px':''}">${prompt}</div><div class="grid">${order.map((j,k)=>`<button class="opt" onclick="answer(${k})"><b>${'ABCD'[k]}</b>${opts[j]}</button>`).join('')}</div><div id="feedback" aria-live="polite"></div>`;window.explanation=ex}
- show(back()+`<div class="panel"><div class="row"><h2>${modes[t]}</h2><b>${pos+1} / ${queue.length}</b></div>${bar((pos+1)/queue.length)}${content}</div>`);
+ show(back()+`<div class="panel"><div class="row"><h2>${modes[t]}</h2><b>${pos+1} / ${queue.length}</b></div>${bar(100*(pos+1)/queue.length)}${content}</div>`);
  if(!t)flip(false);if(t===5)paint()
 }
 function flip(to=!flipped){flipped=to;const v=vocab[l][+queue[pos].split('-')[1]];document.getElementById('card').innerHTML=`<span class="han">${v[0]}</span>${to?`<span class="link">${v[1]}</span><strong>${v[2]}</strong><span class="example">${v[3]}</span>`:''}<small>↻ Chạm để ${to?'trở lại':'lật thẻ'}</small>`;haltInk();$('card').classList.toggle('reverse',to);if(to)openInk(v[0]);else $('ink').innerHTML=''}
