@@ -7,7 +7,7 @@
 @media(max-width:760px){.signin{grid-template-columns:1fr;margin-top:18px;gap:14px}.intro{min-height:135px;padding:18px}.intro p{display:none}.intro .art{width:45%}.intro h1{font-size:22px}#username{max-width:70px;font-size:13px}#account:not([hidden]){gap:8px}.bar .brand span{display:none}.bar .brand{font-size:16px}.bar .brand b{width:32px;line-height:32px;font-size:21px}.bar .link{font-size:13px}}
 @media(max-width:370px){#username{display:none}}
 #ink:empty{display:none}.reverse{min-height:0;gap:3px;padding:10px}.reverse .han{font-size:36px}.reverse .example{font-size:19px}.tabs{display:flex;gap:5px}.tabs button{padding:4px 13px;font-size:20px}.tabs [aria-pressed=true]{color:white;background:#08766b}.inkbox{display:grid;grid-template-columns:185px 1fr;gap:20px;align-items:center;margin:12px 0}.inkbox svg{display:block;width:100%}#paper,#strip button{border:1px solid #cbdbe4;border-radius:10px;overflow:hidden}#strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(45px,1fr));gap:5px;margin:10px 0}#strip button{max-width:64px;font-size:13px}#strip [aria-current=true]{border:2px solid #0b8179;background:#effcf9}.inkside .soft{padding:6px 12px}.inkside button:disabled{opacity:.4}footer details{max-width:680px;margin:auto;padding:12px}footer pre{white-space:pre-wrap;text-align:left;overflow-wrap:anywhere}@media(max-width:620px){.inkbox{grid-template-columns:1fr;gap:10px}#paper{width:135px;margin:auto}.reverse .han{font-size:29px}#strip{grid-template-columns:repeat(auto-fit,minmax(38px,1fr))}.panel{padding:14px}}
-@media(max-width:610px){main>nav:has(.on){display:grid;grid-template-columns:repeat(3,1fr)}.hero .art{max-width:40%;height:auto}.hero p{max-width:70%}}@media(min-width:721px){.hero h1{font-size:clamp(22px,3.1vw,35px)}}main>nav:has(.on){display:grid;grid-template-columns:repeat(9,1fr)}main>nav:has(.on) button{padding:10px 2px}@media(max-width:820px){main>nav:has(.on){grid-template-columns:repeat(3,1fr)}}</style>
+@media(max-width:610px){main>nav:has(.on){display:grid;grid-template-columns:repeat(3,1fr)}.hero .art{max-width:40%;height:auto}.hero p{max-width:70%}}@media(min-width:721px){.hero h1{font-size:clamp(22px,3.1vw,35px)}}main>nav:has(.on){display:grid;grid-template-columns:repeat(9,1fr)}main>nav:has(.on) button{padding:10px 2px}@media(max-width:820px){main>nav:has(.on){grid-template-columns:repeat(3,1fr)}} .midEntry,.midHero{background:#075f59;color:white;border-radius:16px;padding:16px 22px;width:100%;margin:0 0 18px;text-align:left}.midEntry:hover:enabled{color:#fff;background:#064b49}.midEntry span:last-child{white-space:nowrap;color:#bdf8dc}.midHero{background:linear-gradient(120deg,#075953,#10776a);padding:clamp(20px,5vw,40px)}.midHero h1{color:white;margin:6px 0 22px}.midHero p{margin:16px 0 0;font-size:14px}.midHero .track{background:#ffffff44}.midHero .track i{background:#ffcf72}.midTop{margin:22px auto}.midList{display:grid;gap:12px}.midList .icon{color:#066d63;background:#e2f6ef;font-size:20px}.midList .tile>span:nth-child(2){flex:1}.midPanel .track{margin-bottom:22px}.midPanel h2{margin:0}.midPanel select{padding:6px;line-height:1.5;height:40px}.midPanel textarea{width:100%;font:18px/1.7 system-ui;margin-top:16px;padding:14px;border-radius:14px;border:1px solid #9ab8bf}.midRead{background:#eef8f5;padding:18px;border-radius:16px;font-size:19px;line-height:1.95;margin:20px 0}.midRead b{font:600 14px system-ui;color:#067366}.midDots{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:24px}.midDots button{border-radius:10px;min-width:34px;height:34px;background:#edf2f6}.midDots .now{outline:2px solid #16446a;outline-offset:1px}.midPanel .midYes{background:#d5f6e8;color:#075e48}.midPanel .midNo{background:#ffeadf;color:#9b3410}.midPanel audio{width:100%}.midPanel .link:disabled{opacity:.5}@media(max-width:520px){.midEntry{font-size:14px;padding:13px}.midPanel .hint{flex-wrap:wrap}.midList .tile{gap:10px;padding:12px}.midList .icon{width:36px;height:40px}} </style>
 <header><div class="bar"><button class="brand" onclick="home()"><b>汉</b>Hanzi<span>HSK 3</span></button><div hidden id="account"><b id="username"></b><button class="link" onclick="stats()">Tiến độ</button><button class="link" onclick="login()">Đăng xuất</button></div></div></header><p id="warning" hidden>Không lưu được dữ liệu. Vào Tiến độ để xuất bản sao.</p>
 <main id="app">Đang mở trang đăng nhập…<noscript>Hãy bật JavaScript để học.</noscript></main>
 <footer>新HSK教程 3　·　Ôn tập tiếng Trung<details><summary>Nguồn dữ liệu nét viết</summary>Hanzi Writer Data 2.0.1 · Make Me a Hanzi · Arphic Technology Co., Ltd. (1999). Trích riêng các chữ trong 9 bài theo Arphic Public License.<pre>ARPHIC PUBLIC LICENSE
@@ -740,7 +740,7 @@ function cleanProgress(obj){
  if(!/^[0-7]-\d{1,2}$/.test(id)||typeof val!=='boolean')throw Error();
  const [t,i]=id.split('-').map(Number);if(i>=(t<2?vocab[j].length:t===3?4:6))throw Error();
  fresh[j][id]=val}}
- return fresh
+ fresh.mid=validMid(obj.state.mid);return fresh
 }
 async function restore(file){
  if(!file)return;const owner=key;
@@ -774,7 +774,7 @@ ${[
 `<rect x="136" y="90" width="196" height="128" rx="22" fill="#fffaf0"/><path stroke="#154663" stroke-width="13" fill="none" d="M197 90V65H271V90"/><path stroke="#e65e42" stroke-width="22" d="M234 116V192M196 154H272"/>`,
 `<g transform="rotate(38 226 140)" stroke="#193851" stroke-width="10"><path d="M226 130V260"/><ellipse cx="226" cy="90" rx="53" ry="69" fill="white"/><path stroke="#77b9bf" stroke-width="4" d="M203 38V142M226 27V153M249 38V142M184 66H268M179 90H273M184 114H268"/></g><circle cx="325" cy="187" r="35" fill="#ccd956"/><path d="M300 163Q350 169 328 221" stroke="white" stroke-width="5" fill="none"/>`][l]}</svg>`}
 function home(n=l){if(!user)return login();l=n;save();const a=all(),w=count(a,false),done=count(a,true),pct=Math.round(done/a.length*100);
-show(`<nav>${titles.map((_,j)=>`<button class="${j===l?'on':''}" onclick="home(${j})">Bài 0${j+1}</button>`).join('')}</nav>
+show(`<nav>${titles.map((_,j)=>`<button class="${j===l?'on':''}" onclick="home(${j})">Bài 0${j+1}</button>`).join('')}</nav>${entryMid()}
 <div class="hero">${art()}<div class="k">第${l+1}课　 /　Bài 0${l+1}</div><h1 lang="zh-CN">${titles[l]}</h1><p>${vi[l]}</p><div class="prog"><div class="row"><b>Đã nắm vững</b><b>${pct}%</b></div>${bar(pct)}</div></div>
 <div class="section row"><h2>Chọn hoạt động</h2><button class="link" onclick="review()">Ôn lại (${w}) →</button></div>
 <div class="grid">${modes.map((v,t)=>`${t===4?'<h2 class="more">Luyện tập mở rộng</h2>':""}<button class="tile" onclick="start(${t})"><span class="icon" style="background:${['#dff5ee','#e7eeff','#fff0dc','#f0e8ff'][t%4]};color:${['#08776c','#4066c6','#bb621e','#7856bb'][t%4]}"><svg width="30" height="30" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round">${icons[t%4]}</svg></span><span><strong>${v}</strong><small>${[size(t)+' thẻ',size(t)+' câu',[4,6,7].includes(l)?'4 chủ điểm':'3 chủ điểm','4 đoạn','6 câu','6 câu','6 câu','6 câu'][t]} · ${count(ids(t),true)}/${size(t)} ${t?'đã đạt':'đã nhớ'}</small></span><em>›</em></button>`).join('')}</div>${local?'':'<p>Trình duyệt chỉ lưu kết quả trong phiên này.</p>'}`)}
@@ -822,7 +822,7 @@ function answer(k){if(locked)return;locked=true;const ok=order[k]===0;record(ok)
 document.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(!order[i])b.classList.add('yes');else if(i===k)b.classList.add('no')});
 document.getElementById('feedback').innerHTML=`<div class="note ${ok?'':'no'}"><b>${ok?'✓ Chính xác!':'Đáp án đúng là '+ 'ABCD'[order.indexOf(0)]+'.'}</b><br>${window.explanation}</div><div style="text-align:right"><button class="primary" onclick="next()">${pos+1===queue.length?'Xem kết quả':'Câu tiếp theo →'}</button></div>`;
 document.querySelector('#feedback button').scrollIntoView({block:'nearest'})}
-function stats(){const old=l;let s=titles.map((x,j)=>{l=j;const a=all(),n=count(a,true),w=count(a,false);return `<details ${old===j?'open':''}><summary>Bài 0${j+1} · ${vi[j]} (${n}/${a.length})</summary>${bar(n/a.length*100)}<p class="hint">${n} đã đạt · ${w} cần ôn · ${a.length-n-w} chưa làm</p>${modes.map((x,t)=>`<div class="row tiny"><span>${x}</span><b>${count(ids(t),true)}/${size(t)}</b></div>`).join('')}<div class="actions"><button class="primary" onclick="home(${j})">Mở bài</button><button class="soft" onclick="resetLesson(${j})">Xóa tiến độ bài ${j+1}</button></div></details>`}).join('');l=old;show(back()+'<div class="panel"><h2>Tiến độ của tôi</h2><p class="hint">Mỗi thẻ hoặc câu hỏi tính một lần theo kết quả gần nhất. '+(local?'Dữ liệu lưu riêng trên trình duyệt này.':'Dữ liệu chỉ lưu trong phiên này.')+'</p>'+s+'<div class="actions"><button class="soft" onclick="backup()">Xuất tiến độ</button><label class="soft">Nhập tiến độ<input type="file" hidden accept=".json" onchange="restore(this.files[0]);this.value=String()"></label></div><p class="hint">Đổi máy? Xuất tệp JSON, tạo tài khoản ở máy mới rồi nhập tệp. Tệp chỉ chứa kết quả học, không chứa mã PIN.</p></div>')}
+function stats(){const old=l;let s=titles.map((x,j)=>{l=j;const a=all(),n=count(a,true),w=count(a,false);return `<details ${old===j?'open':''}><summary>Bài 0${j+1} · ${vi[j]} (${n}/${a.length})</summary>${bar(n/a.length*100)}<p class="hint">${n} đã đạt · ${w} cần ôn · ${a.length-n-w} chưa làm</p>${modes.map((x,t)=>`<div class="row tiny"><span>${x}</span><b>${count(ids(t),true)}/${size(t)}</b></div>`).join('')}<div class="actions"><button class="primary" onclick="home(${j})">Mở bài</button><button class="soft" onclick="resetLesson(${j})">Xóa tiến độ bài ${j+1}</button></div></details>`}).join('');l=old;show(back()+'<div class="panel"><h2>Tiến độ của tôi</h2><p class="hint">Mỗi thẻ hoặc câu hỏi tính một lần theo kết quả gần nhất. '+(local?'Dữ liệu lưu riêng trên trình duyệt này.':'Dữ liệu chỉ lưu trong phiên này.')+'</p>'+entryMid()+s+'<div class="actions"><button class="soft" onclick="backup()">Xuất tiến độ</button><label class="soft">Nhập tiến độ<input type="file" hidden accept=".json" onchange="restore(this.files[0]);this.value=String()"></label></div><p class="hint">Đổi máy? Xuất tệp JSON, tạo tài khoản ở máy mới rồi nhập tệp. Tệp chỉ chứa kết quả học, không chứa mã PIN.</p></div>')}
 function resetLesson(j){if(confirm('Xóa toàn bộ kết quả bài '+(j+1)+' trên trình duyệt này?')){delete state[j];save();stats()}}
 let parts,pool,selection;
 function extra(t,i){
@@ -889,6 +889,115 @@ function runInk(){
  playing=true;
  function advance(){paintInk();inkTimer=setTimeout(()=>{if(inkStep===inkData[inkWord[inkIndex]].strokes.length)return inkAt(inkStep);inkStep++;advance()},1100)}
  advance()
+}
+
+const exam=split(`箱子上除了名字，还有什么？|手机号码|学校的地址|飞机票|房间号|Trên va li có ghi tên và số điện thoại.
+服务员为什么送他们水果？|他们常来这里吃饭|今天有人过生日|他们等了一个小时|这是他们第一次来|Cụm 您经常来吃饭 cho biết đây là khách quen.
+他们说的冰箱怎么样？|刚买不久|用了十年|已经坏了|还没买|冰箱是新买的 nghĩa là tủ lạnh mới mua.
+王一飞对宾馆的房间有什么看法？|又大又干净|太小了|不太干净|没有家里好|Người viết hài lòng vì phòng vừa rộng vừa sạch.
+白家月觉得爬山有什么好处？|能锻炼身体，还能拍照|能买到便宜的鞋|能认识新老师|能练习打球|锻炼身体 và 照好看的照片 là hai lợi ích được nhắc đến.
+进站的时候，他们打算怎么做？|刷护照|拿纸车票|给司机打电话|刷校园卡|不用拿票，刷护照就能检票进站 nghĩa là có thể quét hộ chiếu để vào ga.
+小雪长高以后，原来的自行车怎么了？|太矮了|太贵了|太高了|太重了|小雪 đã cao lên, chiếc xe cũ trở nên quá thấp.
+陈天中每天下午跑多长时间？|一个小时|半个小时|一刻钟|两个小时|Chú ý cụm 跑一个小时步, thời lượng nằm giữa 跑 và 步.
+白家月打算参加什么比赛？|网球比赛|篮球比赛|足球比赛|羽毛球比赛|我想参加网球比赛 cho biết dự định của 白家月.
+#
+妹妹刚下飞机，眼睛都快睁不开了，___很累。|看起来|听起来|吃起来|用起来|Nhận xét dựa trên điều nhìn thấy nên dùng 看起来.
+请把___拿给我。|门口那个黑色的箱子|黑色门口箱子的那个|那个箱子门口的黑色|门口的箱子那个黑色|Vị trí, từ chỉ định và màu sắc đều bổ nghĩa cho 箱子.
+这碗面___香___便宜，我下次还想来。|又…又…|越…就…|虽然…所以…|一边…就…|又…又… nối hai đặc điểm cùng tồn tại.
+今天我请客，你想喝什么___点什么。|就|才|比|把|Hai chữ 什么 cùng chỉ món người nghe muốn gọi.
+电影七点开始，他六点半___到了，真早！|就|才|再|比|就 thể hiện việc đến sớm hơn dự kiến.
+等了两个小时，车终于来了，可把我急___！|坏了|不了|得很|得快|急坏了 diễn tả cảm giác sốt ruột đến mức cao.
+这次旅行，我连一张照片___没拍。|都|才|得|比|连一张照片都没拍 nhấn mạnh không chụp dù chỉ một tấm.
+我们住的房间跟你们的___大，都是二十平方米。|一样|更|最|比较|Hai phòng cùng diện tích nên dùng 跟……一样大.
+那家店的衣服___都很好看，我不知道买哪件。|件件|次次|本本|张张|件件 chỉ từng món quần áo, không có ngoại lệ.
+山脚下___一家小饭馆。|有|在|去|住着|Địa điểm + 有 + sự vật giới thiệu thứ có tại địa điểm ấy.
+快到站了，我们___收拾行李了。|该|被|从|把|该……了 cho biết đã đến lúc làm việc gì.
+如果明天买不到票，我们___后天再走。|就|从|比|把|如果……就…… nối điều kiện với phương án tương ứng.
+姐姐比我高五厘米，弟弟比姐姐还___。|高|很高|最高|挺高的|比……还高 nghĩa là còn cao hơn.
+这家店不但卖水果，___卖牛奶。|而且还|除了|为了|不管|不但……而且还…… bổ sung mặt hàng thứ hai.
+故事还没讲完，孩子们请爷爷继续讲___。|下去|进来|回去|上去|讲下去 là tiếp tục kể.
+从去年九月到今年九月，我们认识正好___了。|一年|去年|明年|上个月|Sau 认识, 一年 cho biết thời gian kể từ lúc quen nhau.
+这个箱子太重，我一个人拿___。|不动|不懂|不清|不见|拿不动 nghĩa là không đủ sức nhấc lên.
+比赛快结束了，大家越看___紧张。|越|就|还|再|越看越紧张 nghĩa là càng xem càng hồi hộp.
+#
+小林为什么坐地铁去机场？|路上车太多|机场很近|他没有钱|朋友在地铁站等他|Xe trên đường quá đông nên 小林 đổi sang đi tàu điện ngầm.
+小林到机场的时候，飞机还有多久才到？|二十分钟|十分钟|半个小时|四十分钟|Từ 14 giờ 40 đến 15 giờ là 20 phút.
+他们最后在哪儿吃的饭？|小林家附近|机场里面|地铁站里|朋友家里|Cụm 我家附近 trong lời kể của 小林 chỉ khu vực gần nhà cậu ấy.
+小雨为什么不想租第一套房子？|晚上太吵|房间太小|不能做饭|离公司太远|第一套 gần đường lớn, ban đêm ồn.
+第二套房子每个月多少钱？|两千二百块|一千八百块|两千块|两千四百块|Căn thứ hai đắt hơn căn 2.000 tệ đúng 200 tệ.
+小雨搬家以后，怎么去上班？|骑自行车|坐公共汽车|开车|走路|骑车 trong ngữ cảnh này là đi xe đạp.
+小安最早为什么开始跑步？|想参加运动会|医生让他跑步|想认识新朋友|想买新鞋|为了参加学校的运动会 nêu mục đích ban đầu.
+比赛那天，小安做了什么？|给同学拍照|参加了长跑比赛|在家睡觉|去医院看同学|Cậu vẫn đến trường, nhưng chuyển sang chụp ảnh cho các bạn.
+从最后一句话可以看出什么？|小安已经喜欢上跑步了|小安不想再运动了|运动会还没结束|小安每天都参加比赛|Hội thao đã kết thúc nhưng cậu vẫn chạy vì thấy vui.
+#
+我到机场的时候，来接我的人还没到。|Khi tôi đến sân bay, người đến đón tôi vẫn chưa tới.|来接我的人 là một cụm danh từ.
+这家饭馆的菜又好吃又便宜，难怪每天都有这么多人。|Đồ ăn ở quán này vừa ngon vừa rẻ, thảo nào ngày nào cũng đông khách như vậy.|难怪 nghĩa là thảo nào.
+除了厨房有点儿小以外，我对这套房子挺满意的。|Ngoài việc bếp hơi nhỏ, tôi khá hài lòng với căn nhà này.|除了……以外 nêu một ngoại lệ.
+到了山顶，我们才发现相机没电了。|Lên đến đỉnh núi, chúng tôi mới phát hiện máy ảnh hết pin.|才 nhấn mạnh mãi tới lúc đó mới phát hiện.
+为了赶上早上那趟高铁，她五点就起床了。|Để kịp chuyến tàu cao tốc buổi sáng đó, cô ấy đã dậy từ năm giờ.|赶上 là kịp chuyến, 就 nhấn mạnh giờ dậy sớm.
+Tôi muốn ở một khách sạn yên tĩnh như khách sạn lần trước.|我想住一家跟上次那家一样安静的宾馆。|Đặt 跟……一样安静 trước 的宾馆.
+Chiếc váy này đẹp hơn chiếc kia, nhưng hơi ngắn.|这条裙子比那条更好看，但是有点儿短。|Dùng 条, 比 và 有点儿.
+Sau khi xuất viện, bố tôi ngày nào cũng đi bộ nửa tiếng.|出院以后，我爸爸每天都散步半个小时。|Đặt 以后 sau 出院 rồi nêu thói quen.
+Sân bóng quá xa, chúng mình đi bộ đến đó không kịp đâu.|球场太远了，我们走着去就来不及了。|走着去 diễn tả cách đi, 来不及 là không kịp.
+Tôi càng tập càng thấy chơi cầu lông thú vị.|我越练越觉得打羽毛球有意思。|Dùng 越……越…… và đặt nhận xét sau 觉得.
+#
+一次难忘的周末活动|上个星期六，我和同学坐地铁去爬山。为了拍到好看的照片，我们六点就出门了。山路越来越难走，可是谁也没说要回家。到了山顶，我们一边吃西瓜，一边看风景。虽然很累，但是我开心极了。|Đoạn mẫu chỉ gợi ý một cách triển khai. Em có thể kể một hoạt động khác.`).map(g=>g.map(x=>x.split('|'))),sections=['Nghe hiểu','Trắc nghiệm','Đọc hiểu','Dịch hai chiều','Viết đoạn văn'],explainMid=['9 đoạn nghe · Mỗi bài một đoạn','18 câu · Từ vựng và ngữ pháp','3 đoạn văn · 9 câu hỏi','5 câu Trung → Việt · 5 câu Việt → Trung','1 đoạn · 60–80 chữ Hán'],textsMid=[
+'我叫小林。星期五下午，我去机场接朋友。他的飞机三点到。我本来想打车去，可是路上车太多，就坐了地铁。两点四十分，我已经在机场了。朋友下飞机以后说他很饿。机场的饭馆人太多，我们就坐地铁回去，在我家附近吃了面。',
+'小雨看了两套房子。第一套每月两千块，走五分钟就能到公司，可是旁边有一条大路，晚上很吵。第二套比第一套贵两百块，离公司也远一点儿，但是很安静，还有一个大厨房。小雨喜欢做饭，也怕晚上睡不好，最后选了第二套。现在她每天骑自行车去上班，路上只要十五分钟。',
+'为了参加学校的运动会，小安一个月前开始每天早上跑步。比赛前两天，他突然发烧了。医生说他得休息几天。比赛那天，他已经不发烧了，可是没参加比赛。他带着相机去了学校，给同学们拍了很多照片。运动会结束以后，他还常常去跑步，因为他觉得跑步越来越有意思了。'];
+function validMid(o={}){
+ let r={};
+ exam.forEach((g,t)=>g.forEach((_,i)=>{
+ let k=t+'_'+i,a=o?.[k];if(!a)return;
+ if(t<3){if([0,1,2,3].includes(a.pick))r[k]={pick:a.pick}}
+ else if(typeof a.text==='string')r[k]={text:a.text.slice(0,3000),seen:!!a.seen,ok:typeof a.ok==='boolean'?a.ok:null}
+ }));return r
+}
+const recordMid=(t,i)=>(state.mid??={})[t+'_'+i],doneMid=(t,i)=>{let a=recordMid(t,i);return t<3?a?.pick!==undefined:typeof a?.ok==='boolean'},totalMid=t=>exam[t].filter((_,i)=>doneMid(t,i)).length,scoreMid=t=>exam[t].filter((_,i)=>recordMid(t,i)?.pick===0).length,finishedMid=()=>sections.reduce((v,_,t)=>v+totalMid(t),0);
+function entryMid(){return `<button class="midEntry row" onclick="midHome()"><span>期中复习　·　Ôn tập giữa khóa</span><span>${finishedMid()}/47　›</span></button>`}
+function midHome(){
+ let n=finishedMid(),correct=[0,1,2].reduce((v,t)=>v+scoreMid(t),0),tried=[0,1,2].reduce((v,t)=>v+totalMid(t),0);
+ show(`<div class="row midTop"><button class="link" onclick="home()">‹ Bài học</button><b>HSK 3　/　01 – 09</b></div>
+ <div class="midHero"><div>期 中 复 习</div><h1>Ôn tập giữa khóa</h1><div class="row"><span>Đã hoàn thành</span><b>${n} / 47</b></div>${bar(n/47*100)}
+ <p>${tried?`Đúng ${correct}/${tried} câu đã chấm`:"36 câu tự chấm điểm"} · Dịch và viết tự đánh giá</p></div>
+ <div class="midList">${sections.map((x,t)=>{
+ let j=exam[t].findIndex((_,i)=>!doneMid(t,i)),c=totalMid(t),m=exam[t].length;
+ return `<button class="tile" onclick="midQ(${t},${j<0?0:j})"><span class="icon">0${1+t}</span><span><strong>${x}</strong><small>${explainMid[t]}</small><small>${c}/${m} đã làm${t<3?' · '+scoreMid(t)+' đúng':' · '+exam[t].filter((_,i)=>recordMid(t,i)?.ok===false).length+' cần ôn'}</small>${bar(100*c/m)}</span><em>›</em></button>`}).join('')}</div>
+ <p class="hint">Chọn một phần để tiếp tục từ câu chưa làm. Dùng các số trong từng phần để xem lại đáp án.</p><div class="actions"><button class="soft" onclick="midRetry()">Ôn lại câu chưa đạt</button><button class="soft" onclick="if(confirm('Xóa kết quả và bản nháp giữa khóa của bạn?')){delete state.mid;save();midHome()}">Làm lại toàn bộ</button></div>`)
+}
+function midRetry(){
+ let first;
+ exam.forEach((g,t)=>g.forEach((_,i)=>{let a=recordMid(t,i);if(!a||(t<3?!a.pick:a.ok!==false))return;
+ first??=[t,i];if(t<3)delete state.mid[t+'_'+i];else{a.seen=false;a.ok=null}
+ }));if(first){save();midQ(...first)}else alert('Chưa có câu sai hoặc câu đánh dấu cần ôn.')
+}
+function midQ(t,i){
+ let g=exam[t],q=g[i],a=recordMid(t,i),writing=t===4,open=t>2,ix=t+'_'+i;
+ const draw=()=>midQ(t,i);
+ let body='';
+ if(!t)body='<p class="hint">Nghe đoạn trích rồi chọn đáp án đúng.</p><div id="audioStatus" role="status"></div><audio controls id="player" preload="metadata"></audio><label>Tốc độ <select aria-label="Tốc độ" onchange="$(\'player\').playbackRate=+this.value"><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select></label>';
+ if(t===2)body=`<div class="midRead" lang="zh-CN"><b>Đoạn ${1+Math.floor(i/3)} / 3</b><br>${textsMid[Math.floor(i/3)]}</div>`;
+ if(open)body=writing?`<h2 lang="zh-CN">${q[0]}</h2><p>Kể một hoạt động cuối tuần đáng nhớ trong 60–80 chữ Hán. Viết thành một đoạn liền mạch.</p><div class="midRead" lang="zh-CN">你跟谁去了哪儿？你们做了什么？发生了什么事？你觉得怎么样？</div><p>Dùng ít nhất hai mẫu sau</p><b>为了…　又…又…　比…更…　越…越…　…极了</b>`:`<p class="hint">${i<5?'Dịch sang tiếng Việt':'Dịch sang tiếng Trung'}</p><div class="prompt">${q[0]}</div>`;
+ let opts=shuffle([0,1,2,3]);
+ if(!open)body+=`<div class="prompt" lang="zh-CN">${q[0]}</div><div class="grid">${opts.map((v,j)=>`<button lang="zh-CN" class="opt" data-mid="${v}"><b>${'ABCD'[j]}</b>${q[v+1]}</button>`).join('')}</div><div id="replyMid" aria-live="polite"></div>`;
+ else body+=`<textarea id="midDraft" aria-label="Bài làm" maxlength="3000" rows="${writing?7:3}" placeholder="Nhập bài làm của em…" ${a?.seen?'readonly':''}></textarea><div class="row hint"><span id="midCount"></span><button class="link" id="midCheck">${a?.seen?'Sửa bài':'Xem bài tham khảo'}</button></div>
+ ${a?.seen?`<div class="midRead"><b>${writing?'Đoạn văn mẫu':'Bản dịch tham khảo'}</b><br>${q[1]}<p class="hint">${q[2]}</p></div><p>${writing?'Em đã kể đủ sự việc và cảm xúc, viết đúng độ dài và dùng ít nhất hai mẫu câu chưa?':'Em đã dịch đủ ý và dùng đúng cấu trúc chưa? Cách diễn đạt có thể khác bản mẫu.'}</p><div class="actions">${[true,false].map(ok=>`<button class="${a.ok===ok?'primary':'soft'}" onclick="state.mid['${ix}'].ok=${ok};save();midQ(${t},${i})">${ok?'Đã đạt':'Cần ôn'}</button>`).join('')}</div>`:''}`;
+ show(`<div class="row midTop"><button class="link" onclick="midHome()">‹ Ôn tập giữa khóa</button><b>Phần ${t+1}/5</b></div><section class="panel midPanel"><div class="row"><h2>${sections[t]}</h2><b>${i+1} / ${g.length}</b></div>${bar(100*(i+1)/g.length)}${body}
+ <div class="actions">${i?`<button class="soft" onclick="midQ(${t},${i-1})">‹ Trước</button>`:''}<button class="primary" onclick="${i+1<g.length?'midQ('+t+','+(i+1)+')':'midHome()'}">${i+1<g.length?'Câu tiếp ›':'Xem tổng kết'}</button></div>
+ <div class="midDots">${g.map((_,j)=>`<button id="dot${j}" class="${i===j?'now':''}" onclick="midQ(${t},${j})">${j+1}</button>`).join('')}</div></section>`);
+ function dots(){g.forEach((_,j)=>{let r=recordMid(t,j);if(doneMid(t,j))$('dot'+j).classList.add((open?r.ok:r.pick===0)?'midYes':'midNo')})}dots();
+ if(!t)loadListening(i,[1,1,1,3,0,2,0,0,0][i]);
+ if(!open){
+ const buttons=app.querySelectorAll('[data-mid]');
+ function reveal(v){buttons.forEach(b=>{b.disabled=true;if(+b.dataset.mid===0)b.classList.add('midYes');else if(+b.dataset.mid===v)b.classList.add('midNo')});
+ $('replyMid').innerHTML=`<p><b>${v?'Chưa đúng. Đáp án đúng là '+q[1]:'Chính xác!'}</b></p>${q[5]}${!t?'<p class="hint">Bài 0'+(i+1)+' · 课文 '+[2,2,2,4,1,3,1,1,1][i]+'</p>':''}`;dots()}
+ buttons.forEach(b=>b.onclick=()=>{let pick=+b.dataset.mid;state.mid[ix]={pick};save();reveal(pick)});if(a)reveal(a.pick)
+ }else{
+ let field=$('midDraft');field.value=a?.text||'';
+ function update(){let n=(field.value.match(/\p{Script=Han}/gu)||[]).length;$('midCount').textContent=(writing?n+' / 60–80 chữ Hán · ':'')+(local?'Lưu trên máy':'Chỉ lưu tạm');$('midCheck').disabled=!field.value.trim()}
+ field.oninput=()=>{state.mid[ix]={text:field.value,seen:false,ok:null};save();update()};update();
+ $('midCheck').onclick=()=>{if(!field.value.trim())return;state.mid[ix]={text:field.value,seen:!a?.seen,ok:null};save();draw()}
+ }
 }
 
 login();</script>
